@@ -1,0 +1,17 @@
+.env*
+.venv/
+__pycache__/
+.training/
+
+cloudflared*.exe
+*.log
+*.zip
+*.pem
+*.mp4
+*.wav
+*.webm
+*.mp3
+*.pyc
+.idea/
+.vscode/
+.DS_Store

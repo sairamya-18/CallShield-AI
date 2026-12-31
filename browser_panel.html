@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallShield AI · Browser calling</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132f3c;background:#f3f7f7;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+nav{background:white;border-bottom:1px solid #dae5e5}.wrap,main{width:min(1090px,92vw);margin:auto}.row,button,.brand,.badge,.spread{display:flex;align-items:center;gap:10px}
+.spread{justify-content:space-between}nav .wrap{height:72px}.brand{font-size:22px;letter-spacing:-.9px;font-weight:740}.brand svg{width:31px;height:38px}.badge{font-size:13px;font-weight:600;gap:7px;border-radius:24px;padding:6px 12px;background:#e7f7f1;color:#116751}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+main{padding:27px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,32px);letter-spacing:-1.1px}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:17px}.sub,footer{font-size:14px;color:#536a74}.hero{background:radial-gradient(ellipse at 97% 10%,#12545c,transparent 67%),#0a303e;color:white;margin:18px 0;overflow:hidden;border-radius:20px;padding:25px 30px}
+.hero .row{flex-wrap:wrap}.upper{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#96e5d3}
+.clock{font:600 18px/1.2 ui-monospace,monospace;color:#c4eee6}.hero h2{font-size:clamp(23px,4vw,32px);line-height:1.16;margin:9px 0;letter-spacing:-1px}
+#status{color:#d1e7ea;font-size:15px;max-width:590px}.wave{display:flex;align-items:center;gap:4px;height:65px;justify-content:center}
+.wave i{background:#72e0c4;min-width:3px;border-radius:5px;transition:height .085s}.meter{width:30%;flex-shrink:0;text-align:center}.meter small{color:#b3d8d6;font-size:12px}.big{margin:6px 0 21px;gap:15px}
+button{font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer;border:1px solid #cbdada;color:#185c55;border-radius:11px;background:#fff;padding:10px 14px;justify-content:center;min-height:39px}
+button:hover{filter:brightness(.94)}button:focus-visible{outline:3px solid #e3a74e;outline-offset:3px}button:disabled{opacity:.48;cursor:default;filter:none}button svg{width:18px;height:18px}
+.hero button{padding:13px 18px;min-height:46px;border:1px solid #79949b;background:#ffffff0a;color:#fff}
+.hero .primary{background:#82efcc;color:#093931;border-color:#82efcc}.hero .danger{background:#ffceca;color:#802725;border-color:#ffceca}
+#quota{font-size:13px;color:#cae1e7;margin-left:auto}.cols{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(295px,1fr);gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #dce7e6;border-radius:17px;padding:22px}.line{height:1px;background:#e3ebeb;margin:16px 0}.empty{text-align:center;padding:33px 6px 31px;color:#607882}.empty svg{display:block;width:43px;margin:0 auto 13px;color:#45837e}
+.empty h3{color:#274451;margin-bottom:5px}.info{font-size:13px;color:#5b717c;margin-top:9px}.tag{background:#e6f6f0;color:#10634f;padding:3px 8px;font-weight:650;border-radius:7px;font-size:12px}
+#rows article{padding:18px 0;border-bottom:1px solid #e3ebeb}#rows article:last-child{border:0;padding-bottom:0}
+#rows p{overflow-wrap:anywhere}.caller{border-left:3px solid #16806b;background:#eff8f5;border-radius:10px;padding:10px 13px;margin:0 0 14px}.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:#566d79;font-size:12px;margin-bottom:6px}.meta b{color:#17343f;font-size:13px}.meta time{margin-left:auto}
+.PRACTICE{background:#f1ecfd;color:#69469c}.RECOVER{background:#fff1de;color:#934804}.CLARIFY{background:#e7f2fc;color:#20567c}
+.tabs{display:flex;background:#eef4f4;border-radius:11px;padding:4px;margin:15px 0 13px;gap:2px}.tabs button{flex:1;background:none;border:0;color:#597078;padding:6px 4px;min-height:33px;font-size:13px}.tabs button[aria-pressed=true]{background:white;color:#086553;box-shadow:0 1px 4px #06273820;border-radius:8px}
+#example{font-size:16px;font-weight:600;line-height:1.45;color:#14443f;margin-bottom:8px}.checks{padding:0;list-style:none;color:#3e5d65;margin:10px 0 0}.checks li{padding-top:6px;display:flex;align-items:center;gap:8px}.checks li span{font-size:12px;font-weight:600;background:#e2f4ee;color:#19715d;width:21px;height:21px;text-align:center;border-radius:50%;line-height:21px}
+footer{margin:15px 0;font-size:13px}#stats{margin-top:5px}#keys{background:#e2f3ed;border-radius:12px;padding:10px 14px;margin-bottom:15px;flex-wrap:wrap}#keys strong{margin-right:auto}
+[hidden]{display:none!important}
+@media(max-width:790px){.cols{grid-template-columns:1fr}.hero{padding:20px}.card{padding:17px}.meter{width:28%}.wave{gap:2px}.wave i{min-width:2px}.wave i:nth-child(2n){display:none}#quota{width:100%;margin-top:4px}.brand{font-size:19px}nav .wrap{height:62px}main{padding-top:20px}.hero button{padding:11px 12px}.badge{font-size:12px}.big{align-items:start}.meter{margin-top:4px}.spread{flex-wrap:wrap}.big{flex-wrap:nowrap}}
+</style></head><body>
+<nav><div class="wrap spread"><div class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 30 7V17Q30 28 16 35Q2 28 2 17V7Z" fill="#007865"/><path d="M8 16v4m4-9v13m4-16v19m4-15v10m4-7v4" stroke="white" stroke-width="2.7" stroke-linecap="round"/></svg>CallShield AI</div><span id="connection" class="badge">Connecting</span></div></nav>
+<main>
+<h1>Browser calling</h1><p class="sub" id="intro">Connecting to the local dashboard…</p>
+<section class="hero">
+<div class="spread"><span class="upper" id="label">Call controls</span><span class="clock" id="timer">00:00</span></div>
+<div class="spread big"><div aria-live="polite"><h2 id="title">Getting ready</h2><p id="status">Keep this tab and PowerShell open.</p></div><div class="meter"><div class="wave" id="wave" aria-hidden="true"></div><small id="meterText">Microphone idle</small></div></div>
+<div class="row">
+<button class="primary" id="dial" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h4l2 5-3 2c2 4 3 5 7 7l2-3 5 2v4C13 24 0 11 4 3Z"/></svg>Call CallShield</button>
+<button id="mic" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg><span id="micText">Check microphone</span></button>
+<button id="mute" hidden>Mute</button><button id="stop" class="danger" hidden>End call</button><small id="quota"></small>
+</div></section>
+<div id="keys" class="row" hidden><strong>Say yes or no, or use the keypad</strong><button id="yes">1 · Yes</button><button id="no">2 · No</button></div>
+<div class="cols">
+<section class="card"><div class="spread"><h2>Conversation</h2><button id="mask" aria-pressed="false">Hide my words</button></div>
+<p class="info" id="stats">Your transcript and replies will appear here.</p><div id="blank" class="empty">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 8h34v26H21l-10 7v-7H7Z" stroke-linejoin="round"/><path d="M16 20v3m5-8v13m6-11v9m5-6v3"/></svg>
+<h3 id="emptyTitle">No call yet</h3><p class="sub" id="emptyText">Start with a fictional example.</p></div><div id="rows"></div></section>
+<aside class="card"><h2>Try a scenario</h2><div class="tabs" id="tabs"><button aria-pressed="true">Bank</button><button aria-pressed="false">Screen</button><button aria-pressed="false">Job offer</button></div>
+<p id="example">“Someone from my bank asked me for a code.”</p><p class="sub">Answer “No” when asked if you did it. Say “Yes” to practice ending the call.</p>
+<div class="line"></div><h3>Three skills to practice</h3><ol class="checks"><li><span>1</span>Refuse the request.</li><li><span>2</span>End the suspicious call.</li><li><span>3</span>Verify independently.</li></ol></aside></div>
+<footer>Fictional examples only. Leave out names, codes and account details. Text masking can miss private information. Server timings exclude speech processing and network delays.</footer>
+</main>
+<script src="/sdk.js"></script>
+<script nonce="NONCE_VALUE">
+'use strict';
+const $=id=>document.getElementById(id), csrf=document.currentScript.nonce;
+const wave=Array.from({length:38},()=>{let i=document.createElement('i');$('wave').append(i);return i});
+let data,mode='idle',device,call,stream,context,raf,timeout,tick,run=0,online=false,masked=false,lastVersion=-1,muted=false;
+function meter(level=0){
+ wave.forEach((e,i)=>{e.style.height=(4+Math.abs(Math.sin(i*1.87))*9+Math.min(1,level)*48*(.12+.88*Math.abs(Math.cos(i*1.4+Date.now()/190))))+'px'});
+}
+meter();
+const examples=['Someone from my bank asked me for a code.','They asked me to share my screen.','A recruiter wants a job registration fee.'];
+const tabs=[...$('tabs').children];
+tabs.forEach((tab,i)=>tab.onclick=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));$('example').textContent='“'+examples[i]+'”'});
+function show(title,text){$('title').textContent=title;$('status').textContent=text}
+function clock(t){return [Math.floor(t/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function controls(){
+ const busy=mode!=='idle', talking=mode==='active',checking=mode==='checking',live=!!data?.live;
+ $('dial').hidden=!live||busy;$('dial').disabled=!online||!data?.remaining||data.seconds<30;
+ $('mic').hidden=busy&&!checking;$('mic').disabled=!online;$('mic').classList.toggle('primary',!live);
+ $('micText').textContent=checking?'Stop check':'Check microphone';
+ $('mute').hidden=!talking;$('stop').hidden=!talking&&mode!=='dialing';
+ $('stop').textContent=talking?'End call':'Cancel';
+ $('mute').textContent=muted?'Unmute':'Mute';
+ $('meterText').textContent=muted?'Muted':talking||checking?'Microphone level':'Microphone idle';
+ $('quota').textContent=live?data.remaining+' of 2 attempts left  ·  '+clock(data.seconds)+' window':'Local only  ·  No Twilio usage';
+ $('keys').hidden=!talking||!data?.events.at(-1)?.choice;
+}
+function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+function render(){
+ if(!data)return;
+ lastVersion=data.version;$('rows').replaceChildren();$('blank').hidden=!!data.events.length;
+ if(data.events.length)$('stats').textContent=[data.state,data.turns+' turns',data.region,data.empty+' interruptions'].join('  ·  ');
+ for(const row of data.events.slice().reverse()){
+   const art=add($('rows'),'article','');
+   if(row.heard){const box=add(art,'div','','caller');add(box,'b','You · '+row.source,'meta');add(box,'p',masked?'Text hidden':row.heard)}
+   const line=add(art,'div','','meta');add(line,'b','CallShield');add(line,'span',row.mode==='OPEN'?'Greeting':row.mode[0]+row.mode.slice(1).toLowerCase(),'tag '+row.mode);
+   add(line,'span',row.info);add(line,'time',row.time);add(art,'p',row.reply)
+ }
+}
+$('mask').onclick=()=>{masked=!masked;$('mask').textContent=masked?'Show my words':'Hide my words';$('mask').setAttribute('aria-pressed',String(masked));render()};
+async function refresh(){
+ try{
+    const res=await fetch('/events',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+    if(!res.ok)throw Error();
+    data=await res.json();
+    if(!online){
+     online=true;$('connection').textContent='Local feed connected';
+     $('label').textContent=data.live?'Twilio ConversationRelay':'Free preview';
+     $('intro').textContent=data.live?(data.locale==='en-US'?'American':'Indian')+' English  ·  ElevenLabs  ·  Local decisions':'Microphone check  ·  Offline preview';
+     $('emptyTitle').textContent=data.live?'Ready for a conversation':'Preview mode';
+     $('emptyText').textContent=data.live?'Use one of the example scenarios.':'The microphone check only measures volume. Live calls show both sides of the conversation here.';
+     if(mode==='idle')show(data.live?'Ready to call':'Check your microphone',data.live?'Calling uses Twilio credits. Use only made-up examples.':'Speak normally for five seconds. Your microphone stays on this device.');
+    }
+    if(lastVersion!==data.version)render();
+    controls();
+ }catch{
+    online=false;data=null;lastVersion=-1;$('rows').replaceChildren();$('blank').hidden=false;$('stats').textContent='View cleared';
+    $('connection').textContent='Local feed stopped';finish('Dashboard offline','Check PowerShell and open the current local link.');
+ }
+ setTimeout(refresh,550)
+}
+function releaseMic(){cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;if(context){context.close().catch(()=>{});context=null}meter()}
+function finish(title,text){
+ ++run;clearTimeout(timeout);clearInterval(tick);releaseMic();
+ const c=call,d=device;call=device=null;mode='idle';muted=false;
+ try{c?.disconnect()}catch{}try{d?.destroy()}catch{}
+ show(title,text);controls()
+}
+function fail(e){
+ let help={
+  NotAllowedError:'Allow microphone access for this page, then retry.',
+  NotReadableError:'Close other apps using the microphone and retry.',
+  NotFoundError:'Connect a microphone and try again.'
+ }[e?.name]||'Check your internet connection, the Twilio credentials and the Voice logs. Use only the error code when asking for help.';
+ let code=Number.isInteger(e?.code)?' · '+e.code:'';
+ finish('Could not connect'+code,help)
+}
+async function getMic(id){
+ const result=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(run!==id){result.getTracks().forEach(t=>t.stop());return false}
+ stream=result;return true
+}
+$('mic').onclick=async()=>{
+ if(mode==='checking')return finish('Check stopped','Your microphone has been released.');
+ if(mode!=='idle')return;
+ let id=++run;mode='checking';controls();show('Allow microphone access','If prompted, select Allow in your browser.');
+ try{
+   context=new AudioContext();await context.resume();
+   if(run!==id||!await getMic(id))return;
+   const analyser=context.createAnalyser();analyser.fftSize=1024;
+   context.createMediaStreamSource(stream).connect(analyser);
+   const samples=new Float32Array(1024);let peak=0;
+   show('Say a few words','Watch the volume bars move. Nothing is recorded.');
+   function update(){
+     analyser.getFloatTimeDomainData(samples);let sum=0;
+     for(const x of samples)sum+=x*x;
+     let rms=Math.sqrt(sum/samples.length);peak=Math.max(peak,rms);meter(rms*12);raf=requestAnimationFrame(update)
+   }
+   update();
+   timeout=setTimeout(()=>finish(peak>.004?'Microphone detected':'Very low input',peak>.004?(data?.live?'You can start your live test.':'Check complete. Live calling requires browser_call.py --live.'):'Check your input device and try again.'),5000)
+ }catch(e){if(id===run)fail(e)}
+};
+$('dial').onclick=async()=>{
+ if(mode!=='idle'||!online||!data.live||!data.remaining)return;
+ const id=++run;mode='dialing';controls();$('timer').textContent='00:00';show('Connecting','Allow microphone access if prompted.');
+ const end=()=>{if(id===run)finish('Call ended','Review the conversation below. Your microphone is off.')};
+ const error=e=>{if(id===run)fail(e)};
+ try{
+  if(!window.Twilio?.Device?.isSupported)return finish('Browser unavailable','Try a recent version of Chrome or Edge on your computer.');
+  if(!await getMic(id))return;
+  releaseMic();
+  const res=await fetch('/token',{method:'POST',headers:{'X-CallShield':csrf}});
+  if(id!==run)return;
+  if(!res.ok)return finish('Test unavailable','Check attempts and time remaining in this run.');
+  const obj=await res.json();if(id!==run)return;
+  device=new Twilio.Device(obj.token,{logLevel:'error'});
+  device.on('error',error);
+  timeout=setTimeout(()=>{if(id===run)finish('Connection timed out','Check your network and Twilio logs before retrying.')},35000);
+  const active=await device.connect();
+  if(id!==run){active.disconnect();return}
+  call=active;
+  function accepted(){
+    if(id!==run||mode==='active')return;
+    clearTimeout(timeout);mode='active';controls();
+    const start=Date.now();
+    show('Call connected','Speak naturally. You can interrupt the coach or say goodbye.');
+    tick=setInterval(()=>{$('timer').textContent=clock(Math.floor((Date.now()-start)/1000))},500);
+    timeout=setTimeout(()=>{if(id===run)finish('Test complete','The four-minute test limit was reached.')},data.limit*1000)
+  }
+  active.on('accept',accepted);active.on('error',error);
+  for(const ev of ['disconnect','cancel','reject'])active.on(ev,end);
+  active.on('volume',v=>{if(id===run)meter(muted?0:v)});
+  if(active.status()==='open')accepted();
+  if(active.status()==='closed')end();
+ }catch(e){error(e)}
+};
+$('stop').onclick=()=>finish('Call stopped','Your microphone has been released.');
+$('mute').onclick=()=>{if(call){call.mute(!muted);muted=!muted;controls()}};
+$('yes').onclick=()=>call?.sendDigits('1');$('no').onclick=()=>call?.sendDigits('2');
+window.addEventListener('pagehide',()=>finish('Closed',''));
+refresh();
+</script>
+</body></html>

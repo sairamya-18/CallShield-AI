@@ -1,0 +1,145 @@
+topic,text
+code,The bank wants my OTP
+code,My card password was requested
+code,I was told to read out a verification number
+code,Someone wants my UPI PIN to process a refund
+code,They asked for a one time password
+code,An agent wants the SMS code
+code,He says to reveal my login credentials
+code,The caller needs the last security digits
+code,I got an OTP on my phone
+code,Can I share the six digits with them
+code,They want to know the secret number
+code,Read them the passcode from my text
+code,A man asked me for my debit card PIN
+code,I just received a security code
+code,Do I tell anyone my password
+code,My bank login details were requested
+code,She says give her the verification digits
+code,Would a courier need my passcode
+code,I gave someone my PIN
+code,Someone requested my CVV over the phone
+code,They wanted a login token
+code,Should I disclose that number from the SMS
+code,They want my ATM secret
+code,He is asking for the authentication code
+payment,They want a transfer to unlock my account
+payment,I need to pay to collect a parcel
+payment,Someone wants a recruitment fee
+payment,They have asked for a refundable deposit
+payment,The recruiter insists on an advance
+payment,An online seller wants cash up front
+payment,I have to send funds to claim my prize
+payment,Should I pay the customs charges
+payment,They want a UPI payment
+payment,Why must I wire money
+payment,The buyer wants me to approve a collect request
+payment,I was asked to buy gift cards
+payment,A job agency wants a registration charge
+payment,They need my savings in another account
+payment,I sent money to them
+payment,He says to pay the fine first
+payment,Transfer rupees to get the cashback
+payment,They are asking me for a processing fee
+payment,Move funds to a secure account
+payment,They demand a deposit for training
+payment,A stranger wants me to buy vouchers
+payment,Why do I owe a delivery charge
+payment,This loan requires an upfront payment
+payment,My cousin is requesting emergency cash
+remote,I was told to share my screen
+remote,They want AnyDesk on my laptop
+remote,An agent requested remote access
+remote,Someone wants me to download an application
+remote,He needs to control my device
+remote,I was asked to install a support app
+remote,They want to see my display
+remote,Should I enable screen sharing
+remote,Let them operate my phone remotely
+remote,A stranger wants me to allow device access
+remote,They asked me to download a file
+remote,He wants control of my computer
+remote,I got instructions to use TeamViewer
+remote,They want to take over my desktop
+remote,I must install an APK
+remote,Why should I let her view my phone screen
+remote,I was asked to allow accessibility permissions
+remote,Is it safe to grant access to the technician
+remote,They say to get an app for remote help
+remote,Should I start a screen recording
+remote,I already allowed remote control
+remote,She wants me to mirror my display
+remote,Support wants me to open a desktop session
+remote,He wants a screen share during the call
+link,I got a suspicious link
+link,They sent a web address to update my KYC
+link,I was asked to click a URL
+link,A strange message points to a website
+link,They want me to open a bank login page
+link,A text says tap here for a refund
+link,There is a link for tracking my parcel
+link,Do I scan this QR code
+link,I received an email with a button
+link,Someone sent me a shortened URL
+link,I must fill in a form on a website
+link,He told me to follow a link in an SMS
+link,They sent a new login portal
+link,A KYC update page arrived in my email
+link,Should I open the site they sent
+link,This message has a QR image
+link,They say to visit a web page
+link,I have to click to claim a coupon
+link,The caller sent a barcode to scan
+link,How do I check this URL
+link,A bank website asks me to sign in
+link,The email tells me to tap a button
+link,Should I visit their verification site
+link,The caller sent me an online form
+pressure,They threatened to arrest me
+pressure,Police said I am under digital arrest
+pressure,A caller claims my account will be blocked
+pressure,They say my SIM will be disconnected today
+pressure,I have only five minutes to act
+pressure,Someone says my parcel contains drugs
+pressure,They claim to be from the police department
+pressure,I am told to keep the call secret from my family
+pressure,They won't let me hang up
+pressure,The man is threatening legal action
+pressure,Someone claims to be a customs officer
+pressure,A stranger says I am under investigation
+pressure,They are rushing me to decide now
+pressure,He says they will freeze my account
+pressure,A caller said I have a warrant
+pressure,An officer says I am in trouble
+pressure,They are threatening to cut electricity
+pressure,I must stay on the line or face arrest
+pressure,The caller says my card will be suspended
+pressure,They want me to act immediately
+pressure,They are pretending to be the government
+pressure,A fake official is threatening me
+pressure,They told me not to talk to anyone
+pressure,I have to do this urgently
+other,I paid for groceries at the shop
+other,My salary came in today
+other,I want to check my bank balance
+other,I was calling my mother
+other,What time does the branch close
+other,My friend sent me a photo
+other,I paid my normal electricity bill
+other,The parcel arrived at home
+other,Can you hear me
+other,The line is noisy
+other,I am unsure what happened
+other,I have a question
+other,Hello are you there
+other,He sent me an invitation
+other,What is the weather like
+other,How can I contact customer support
+other,I went shopping yesterday
+other,My new debit card arrived
+other,My cash withdrawal was successful
+other,I bought a train ticket
+other,I need to speak with somebody
+other,Please could you help
+other,What does this mean
+other,Someone just called me

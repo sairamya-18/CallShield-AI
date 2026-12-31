@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: callshield-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: TWILIO_NUMBER
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: START_LOCALE
+        value: en-IN
