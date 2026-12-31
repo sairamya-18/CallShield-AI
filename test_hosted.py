@@ -113,3 +113,16 @@ class HostedGroqTest(unittest.TestCase):
             self.assertIn('bank',self.say(ws,'Yes')['token'])
             self.assertEqual(self.say(ws,'goodbye')['type'],'end')
             model.assert_awaited_once()
+
+class SetupTest(unittest.TestCase):
+    def test_explicit_setup_has_no_voice_routes(self):
+        with patch.dict(os.environ,dict(RENDER_EXTERNAL_HOSTNAME=DOMAIN,CALLSHIELD_SETUP='1'),clear=True):
+            c=TestClient(create_app())
+            self.assertFalse(c.get('/healthz').json()['voice_configured'])
+            self.assertIn('Phone access pending',c.get('/').text)
+            self.assertEqual(c.post('/voice').status_code,404)
+            self.assertEqual(c.get('/token').status_code,404)
+        with patch.dict(os.environ,dict(SETTINGS,CALLSHIELD_SETUP='1'),clear=True):
+            c=TestClient(create_app())
+            self.assertTrue(c.get('/healthz').json()['voice_configured'])
+            self.assertEqual(c.post('/voice').status_code,403)

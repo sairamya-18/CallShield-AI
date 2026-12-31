@@ -1,6 +1,7 @@
 """Public dial-in only. Run a single worker and replica for the short-lived tickets."""
 import os
 from urllib.parse import urlsplit
+from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from classifier import weights
 from phone import build
@@ -15,6 +16,18 @@ def create_app():
         origin=u.netloc
     number=os.environ.get('TWILIO_NUMBER','').strip()
     token=os.environ.get('TWILIO_AUTH_TOKEN','').strip()
+    # Explicit staging is opt-in. Never create voice routes without credentials.
+    if (os.getenv("CALLSHIELD_SETUP") == "1" and origin and not (number and token)):
+        weights()
+        preview=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
+        @preview.get('/healthz')
+        def setup_health():
+            return {'status':'setup','service':'callshield','voice_configured':False}
+        @preview.get('/',response_class=HTMLResponse)
+        def setup_index():
+            return LANDING.replace('Practice guide loaded','Phone access pending').replace(
+                'Dial the number in your Devpost testing instructions.', 'The phone line is awaiting configuration.')
+        return preview
     if not origin or not number or not token:
         raise ValueError('Set TWILIO_NUMBER, TWILIO_AUTH_TOKEN and the public hostname. See DEPLOY.md.')
     locale=os.getenv('START_LOCALE','en-IN').strip()
@@ -23,7 +36,7 @@ def create_app():
     app=build(origin.lower(),token,key=key,initial=locale,inbound_number=number)
     @app.get('/healthz')
     def health():
-        return {'status':'ok','service':'callshield','groq_configured':bool(key)}
+        return {'status':'ok','service':'callshield','voice_configured':True,'groq_configured':bool(key)}
     @app.get('/',response_class=HTMLResponse)
     def index():
         return LANDING
